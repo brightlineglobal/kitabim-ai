@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { BookOpen, LibraryBig, Bot, Settings, Search, Upload, HeartHandshake, Menu, X, RefreshCw, BookOpenCheck, Home } from 'lucide-react';
+import { BookOpen, LibraryBig, Bot, Settings, Search, Upload, HeartHandshake, Menu, X, RefreshCw, BookOpenCheck, Home, Music } from 'lucide-react';
 import { AuthButton } from '../auth';
 import { useAuth, useIsEditor } from '../../hooks/useAuth';
 import { useI18n } from '../../i18n/I18nContext';
@@ -100,6 +100,12 @@ export const Navbar: React.FC = () => {
               onClick={() => { setSearchQuery(''); setView('join-us'); }}
               icon={<HeartHandshake size={20} strokeWidth={2.5} />}
               label={t('nav.joinUs')}
+            />
+            <NavButton
+              active={view === 'audio-video-materials'}
+              onClick={() => { setSearchQuery(''); setView('audio-video-materials'); }}
+              icon={<Music size={20} strokeWidth={2.5} />}
+              label="ئاۋاز ۋە سىن"
             />
           </div>
         </div>
@@ -210,6 +216,12 @@ export const Navbar: React.FC = () => {
                 onClick={() => handleNavClick(() => setView('join-us'))}
                 icon={<HeartHandshake size={20} strokeWidth={2.5} />}
                 label={t('nav.joinUs')}
+              />
+              <MobileNavButton
+                active={view === 'audio-video-materials'}
+                onClick={() => handleNavClick(() => setView('audio-video-materials'))}
+                icon={<Music size={20} strokeWidth={2.5} />}
+                label="ئاۋاز ۋە سىن"
               />
 
               {/* Auth section in mobile menu */}

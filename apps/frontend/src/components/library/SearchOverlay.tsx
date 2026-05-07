@@ -113,7 +113,7 @@ export const SearchOverlay: React.FC = () => {
                 type="text"
                 autoFocus
                 value={globalSearchQuery}
-                onChange={(e) => setGlobalSearchQuery(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setGlobalSearchQuery(e.target.value)}
                 placeholder={t('home.searchPlaceholder')}
                 className="w-full bg-transparent text-lg md:text-2xl font-normal text-[#1a1a1a] outline-none placeholder:text-slate-300 uyghur-text truncate"
               />
@@ -138,11 +138,11 @@ export const SearchOverlay: React.FC = () => {
         <div className="flex-grow overflow-y-auto custom-scrollbar p-6 md:p-10 w-full overflow-x-hidden">
           {books.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-12 justify-items-center pb-20">
-              {books.map(book => (
+              {books.map((book: any) => (
                 <BookCard
                   key={book.id}
                   book={book}
-                  onClick={(b) => {
+                  onClick={(b: any) => {
                      setIsGlobalSearchOpen(false);
                      setGlobalSearchQuery('');
                      bookActions.openReader(b);

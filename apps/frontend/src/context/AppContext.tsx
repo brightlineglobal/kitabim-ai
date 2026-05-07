@@ -5,10 +5,10 @@ import { useChat } from '../hooks/useChat';
 import { useBookActions } from '../hooks/useBookActions';
 
 interface AppContextType {
-  view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check';
-  setView: (view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check', updateHistory?: boolean) => void;
-  previousView: 'home' | 'library' | 'admin' | 'global-chat' | 'join-us' | 'spell-check';
-  setPreviousView: (view: 'home' | 'library' | 'admin' | 'global-chat' | 'join-us' | 'spell-check') => void;
+  view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials';
+  setView: (view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials', updateHistory?: boolean) => void;
+  previousView: 'home' | 'library' | 'admin' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials';
+  setPreviousView: (view: 'home' | 'library' | 'admin' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials') => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   homeSearchQuery: string;
@@ -55,11 +55,11 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const parsePath = (path: string): { view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check', tab: string } => {
+  const parsePath = (path: string): { view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials', tab: string } => {
     const parts = path.toLowerCase().split('/').filter(Boolean);
     const viewPortion = parts[0] || 'home';
     
-    let view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' = 'home';
+    let view: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials' = 'home';
     let tab = 'books';
 
     if (viewPortion === 'library') view = 'library';
@@ -70,15 +70,16 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     else if (viewPortion === 'chat') view = 'global-chat';
     else if (viewPortion === 'join-us') view = 'join-us';
     else if (viewPortion === 'spell-check') view = 'spell-check';
+    else if (viewPortion === 'audio-video-materials') view = 'audio-video-materials';
     else if (viewPortion === 'reader') view = 'reader';
 
     return { view, tab };
   };
 
   const initialRoute = parsePath(window.location.pathname);
-  const [view, setViewInternal] = useState<'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check'>(initialRoute.view);
+  const [view, setViewInternal] = useState<'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials'>(initialRoute.view);
   const [activeTab, setActiveTabInternal] = useState<string>(initialRoute.tab);
-  const [previousView, setPreviousView] = useState<'home' | 'library' | 'admin' | 'global-chat' | 'join-us' | 'spell-check'>('home');
+  const [previousView, setPreviousView] = useState<'home' | 'library' | 'admin' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials'>('home');
 
   const getPathFromView = (v: string, t?: string) => {
     if (v === 'home') return '/';
@@ -87,7 +88,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     return `/${v}`;
   };
 
-  const setView = (newView: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check', updateHistory = true) => {
+  const setView = (newView: 'home' | 'library' | 'admin' | 'reader' | 'global-chat' | 'join-us' | 'spell-check' | 'audio-video-materials', updateHistory = true) => {
     if (newView !== view) {
       if (updateHistory && newView !== 'reader') {
         const path = getPathFromView(newView, newView === 'admin' ? activeTab : undefined);
@@ -100,7 +101,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       // If we are opening/closing a sub-view (reader, chat), do NOT clear search state.
       // Exception: If we are navigating TO library or admin, we might be coming from a search box,
       // so we let the caller handle clearing if needed.
-      const mainViews = ['home', 'library', 'admin', 'join-us', 'spell-check'];
+      const mainViews = ['home', 'library', 'admin', 'join-us', 'spell-check', 'audio-video-materials'];
       if (mainViews.includes(view) && mainViews.includes(newView) && newView !== 'library' && newView !== 'admin') {
         setSearchQuery('');
         setHomeSearchQuery('');

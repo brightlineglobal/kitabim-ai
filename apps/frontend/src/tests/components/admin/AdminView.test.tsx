@@ -70,7 +70,6 @@ vi.mock('@/src/context/AppContext', () => ({
 beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  // @ts-expect-error test mock
   global.fetch = vi.fn().mockResolvedValue({
     ok: false,
     status: 404,

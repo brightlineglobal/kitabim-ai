@@ -13,6 +13,7 @@
     "test:coverage": "npm --workspace apps/frontend run test:coverage"
   },
   "devDependencies": {
-    "@types/react-dom": "^19.2.3"
+    "@types/react-dom": "^19.2.3",
+    "object-hash": "^3.0.0"
   }
 }
